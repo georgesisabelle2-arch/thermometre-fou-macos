@@ -13,6 +13,9 @@ jobs:
       - name: Récupérer le super code 📥
         uses: actions/checkout@v4
 
+      - name: 📍 Où se cache le Mac ?
+        run: curl -s ipinfo.io
+
       - name: Installer Python 3.14 🐍🥧
         uses: actions/setup-python@v5
         with:
