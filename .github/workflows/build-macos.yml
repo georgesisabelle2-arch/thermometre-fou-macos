@@ -23,6 +23,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyobjc-core pyobjc-framework-Cocoa pyobjc-framework-WebKit py2app
 
+      - name: Transformer icone.png en icone.icns 🎨
+        run: |
+          mkdir -p icone.iconset
+          sips -z 16 16     icone.png --out icone.iconset/icon_16x16.png
+          sips -z 32 32     icone.png --out icone.iconset/icon_16x16@2x.png
+          sips -z 32 32     icone.png --out icone.iconset/icon_32x32.png
+          sips -z 64 64     icone.png --out icone.iconset/icon_32x32@2x.png
+          sips -z 128 128   icone.png --out icone.iconset/icon_128x128.png
+          sips -z 256 256   icone.png --out icone.iconset/icon_128x128@2x.png
+          sips -z 256 256   icone.png --out icone.iconset/icon_256x256.png
+          sips -z 512 512   icone.png --out icone.iconset/icon_256x256@2x.png
+          sips -z 512 512   icone.png --out icone.iconset/icon_512x512.png
+          sips -z 1024 1024 icone.png --out icone.iconset/icon_512x512@2x.png
+          iconutil -c icns icone.iconset
+
       - name: Fabriquer et signer le .app 🪄
         run: |
           python -c "import py2app.util as u; u.codesign_adhoc = lambda *a, **k: None; import runpy; runpy.run_path('setup.py', run_name='__main__')" py2app
