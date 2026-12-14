@@ -43,10 +43,11 @@ jobs:
           python -c "import py2app.util as u; u.codesign_adhoc = lambda *a, **k: None; import runpy; runpy.run_path('setup.py', run_name='__main__')" py2app
           codesign --force --deep --sign - dist/*.app
 
-      - name: Créer le vrai installateur Apple .dmg 💿
+            - name: Créer le vrai installateur Apple .dmg 💿
         run: |
           mkdir -p dmg_folder
           cp -R dist/*.app dmg_folder/
+          cp readme.txt dmg_folder/
           ln -s /Applications dmg_folder/Applications
           hdiutil create -volname "Le Thermometre Fou" -srcfolder dmg_folder -ov -format UDZO LeThermometreFou-macOS.dmg
 
