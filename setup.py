@@ -5,7 +5,7 @@ OPTIONS = {
     'argv_emulation': False,
     'packages': ['objc', 'AppKit', 'Foundation', 'WebKit'],
     'plist': {
-        'CFBundleName': "Le Thermomètre Fou",
+        'CFBundleName': "LeThermometreFou",
         'CFBundleDisplayName': "Le Thermomètre Fou d'Alexandre (9 ans)",
         'CFBundleIdentifier': "fr.alexandre.thermometrefou",
         'CFBundleVersion': "1.0.0",
@@ -19,3 +19,4 @@ setup(
     options={'py2app': OPTIONS},
     setup_requires=['py2app'],
 )
+
