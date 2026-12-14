@@ -1,0 +1,33 @@
+name: Build macOS PyObjC Thermomètre Fou 🧙‍♂️🍎
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - name: Récupérer le super code 📥
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.14 🐍🥧
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Installer PyObjC et py2app 🛠️
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyobjc-core pyobjc-framework-Cocoa pyobjc-framework-WebKit py2app
+
+      - name: Fabriquer le .app avec py2app 🪄
+        run: python setup.py py2app
+
+      - name: Sauvegarder le trésor macOS 📦
+        uses: actions/upload-artifact@v4
+        with:
+          name: LeThermometreFou-macOS-PyObjC
+          path: dist/*.app
