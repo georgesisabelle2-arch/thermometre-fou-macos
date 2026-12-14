@@ -23,8 +23,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyobjc-core pyobjc-framework-Cocoa pyobjc-framework-WebKit py2app
 
-      - name: Fabriquer le .app avec py2app 🪄
-        run: python setup.py py2app
+      - name: Fabriquer et signer le .app 🪄
+        run: |
+          python -c "import py2app.util as u; u.codesign_adhoc = lambda *a, **k: None; import runpy; runpy.run_path('setup.py', run_name='__main__')" py2app
+          codesign --force --deep --sign - dist/*.app
 
       - name: Sauvegarder le trésor macOS 📦
         uses: actions/upload-artifact@v4
